@@ -1,0 +1,34 @@
+# VCS & editor metadata
+.git
+.github
+.vscode
+.idea
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+
+# Python virtualenvs & caches
+backend/.venv
+backend/**/__pycache__
+backend/.pytest_cache
+*.py[cod]
+.pytest_cache
+
+# Local runtime state & generated artifacts
+backend/assessment.db
+backend/assessment.db-*
+backend/evidence/*.json
+
+# Frontend dependencies & build output
+frontend/node_modules
+frontend/dist
+
+# Docs & Docker files
+docs
+README.md
+Dockerfile
+.dockerignore
