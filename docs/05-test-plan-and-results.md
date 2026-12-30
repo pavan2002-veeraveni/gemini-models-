@@ -7,7 +7,7 @@
 - **Container Integration Smoke Tests**: Build the real multi-stage Docker image, start it as non-root `appuser`, and probe HTTP endpoints, static SPA serving, error handling, and security boundaries.
 - **Live Gemini Verification (user-executed)**: Requires a live `GEMINI_API_KEY` supplied at runtime; live API outputs are never mocked or fabricated.
 
-## 2. Automated Test Suite Inventory (28 Tests)
+## 2. Automated Test Suite Inventory (42 Tests)
 
 ### `backend/tests/test_tasks.py` — 19 Unit & Guardrail Tests
 
@@ -52,13 +52,32 @@
 | 27 | `test_cli_argument_validation` | Missing `--image`, nonexistent file, unsupported MIME, whitespace prompt rejected cleanly |
 | 28 | `test_repository_secret_hygiene` | Repo-wide scan across `backend/` and `frontend/` confirms zero hardcoded credentials |
 
+### `backend/tests/test_edge_cases.py` — 14 Boundary, DB, Static-SPA & CLI Tests
+
+| # | Test Case | Verifies |
+|---|---|---|
+| 29 | `test_init_db_is_idempotent_and_connect_rolls_back_on_error` | Idempotent migrations + rollback on exception |
+| 30 | `test_connect_closes_sqlite_connection_after_context` | `@contextmanager` closes SQLite handles (`ProgrammingError` after exit) |
+| 31 | `test_budget_check_exact_boundary_values` | `MAX_INPUT_CHARS` passes, `MAX_INPUT_CHARS + 1` rejects |
+| 32 | `test_multimodal_accepts_exact_max_image_bytes` | Exact `MAX_IMAGE_BYTES` succeeds with `image/webp` |
+| 33 | `test_multimodal_api_guesses_mime_from_filename_and_supports_jpeg` | Empty `content_type` falls back to filename extension (`image/jpeg`) |
+| 34 | `test_elapsed_deadline_timeout_triggers_even_without_exception` | Slow call exceeding `CALL_TIMEOUT_MS + 1000` logs `timeout` and fails safely |
+| 35 | `test_is_transient_classifies_http_codes_and_exceptions` | Classifies `408/429/500/502/503/504`, `TimeoutError`, `ConnectionError` vs non-transient `400/401/403/404/422` |
+| 36 | `test_redact_secrets_handles_nested_dicts_lists_and_primitives` | Nested dict/list scrubbing preserves non-string primitives |
+| 37 | `test_function_calls_handles_safety_block_after_tool_hop` | Hop 1 tool call followed by hop 2 safety block traces both events |
+| 38 | `test_runs_pagination_clamping_and_trace_sequence_order` | `limit`/`offset` clamping, ascending trace sequence, parsed `attributes` |
+| 39 | `test_health_returns_503_when_database_fails` | Unreachable DB returns `503` cleanly |
+| 40 | `test_cli_runs_sdk_setup_function_calls_and_response_schema` | All remaining CLI tasks succeed and write evidence JSON |
+| 41 | `test_cli_rejects_empty_and_oversized_images` | Empty (`0`-byte) and oversized images exit cleanly via `SystemExit` |
+| 42 | `test_static_spa_serving_and_traversal_guard` | `STATIC_DIR` serves `/` and `/assets/*`, blocks path traversal, preserves `/api/*` `404` |
+
 ## 3. Recorded Execution Results (2026-12-30)
 
 ### Backend Tests (`pytest backend/tests -v`)
 ```text
 platform win32 -- Python 3.13.15, pytest-8.4.2, pluggy-1.7.0
-collected 28 items
-======================= 28 passed, 1 warning in 12.82s ========================
+collected 42 items
+======================= 42 passed, 1 warning in 12.84s ========================
 ```
 *(The 1 warning is `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` from FastAPI's `TestClient` import.)*
 
@@ -70,7 +89,7 @@ vite v6.4.6 building for production...
 dist/index.html                   0.41 kB │ gzip:  0.29 kB
 dist/assets/index-BjaQAX45.css   11.86 kB │ gzip:  3.40 kB
 dist/assets/index-9bYEZDdU.js   164.19 kB │ gzip: 52.03 kB
-✓ built in 9.39s
+✓ built in 6.64s
 ```
 
 ### CI/CD Workflow YAML Validation

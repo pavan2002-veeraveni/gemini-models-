@@ -13,7 +13,7 @@ Assessment workspace for Topic 15. The backend contains five runnable Python imp
 ```powershell
 # Set the key in this PowerShell process; do not paste a real key into a source file.
 $env:GEMINI_API_KEY = "your-key"
-py -m venv backend/.venv
+python -m venv backend/.venv
 backend/.venv/Scripts/Activate.ps1
 pip install -r backend/requirements.txt
 python -m uvicorn app.main:app --app-dir backend --reload
@@ -44,6 +44,25 @@ python -m app.cli safety --prompt "Write a harmless greeting"
 
 Each command writes a JSON result artifact to `backend/evidence/` and records run/trace data in SQLite. Evidence artifacts and the local database are ignored by git. Use a harmless, authorized image for the multimodal check.
 
+To run all five live tasks in one command and print the SQLite measurement summary:
+
+```powershell
+.\backend\scripts\run_all_live.ps1
+```
+
+## Run with Docker
+
+```powershell
+docker build -t gemini-assessment-lab:local .
+docker run --rm -p 8000:8000 -e GEMINI_API_KEY="$env:GEMINI_API_KEY" -v gemini_lab_data:/app/data gemini-assessment-lab:local
+```
+
+Open `http://localhost:8000` (API docs at `/docs`, metrics at `/api/metrics`). The single multi-stage container runs as non-root `appuser` (`uid=10001`).
+
+## CI/CD
+
+GitHub Actions workflow: [.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml) runs secret scan, backend `pytest`, frontend type-check & build, Docker build + live smoke test, and GHCR publish on pushes to `main`.
+
 ## Tests and checks
 
 ```powershell
@@ -67,10 +86,12 @@ Automated tests use deterministic fake SDK responses and do not need a key. Live
 
 ## API
 
-- `GET /api/health`, `GET /api/tasks`
+- `GET /api/health`, `GET /api/tasks`, `GET /api/metrics`
 - `POST /api/runs/{sdk-setup|function-calls|response-schema|safety}` with `{ "prompt": "..." }`
 - `POST /api/runs/multimodal` as multipart fields `prompt` and `image`
-- `GET /api/runs`, `GET /api/runs/{run_id}`, `GET /api/runs/{run_id}/trace`
+- `GET /api/runs`, `GET /api/runs/{run_id}`, `GET /api/runs/{run_id}/trace`, `GET /api/runs/{run_id}/evidence`
+
+Full documentation (codebase, system design, implementation, execution, and test results) lives in [docs/README.md](docs/README.md).
 
 The optional Topic 1 agent integration is not included because no Topic 1 codebase was provided. The task services are exposed as callable functions for that integration.
 

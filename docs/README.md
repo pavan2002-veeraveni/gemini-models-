@@ -19,4 +19,4 @@ Complete technical documentation for **Topic 15 — Implement Gemini Models in C
 - **Frontend**: React 18.3, TypeScript 5.7, Vite 6.4, `lucide-react`
 - **Container**: Single multi-stage [Dockerfile](../Dockerfile) serving both API and built SPA on port `8000` as non-root `appuser` (`uid=10001`)
 - **CI/CD**: Single GitHub Actions workflow [.github/workflows/ci-cd.yml](../.github/workflows/ci-cd.yml) (secret scan → backend pytest → frontend build → Docker build & smoke test → GHCR publish on `main`)
-- **Automated Verification**: `28 passed, 0 failed` (`pytest backend/tests -v`), clean `tsc -b && vite build`, verified Docker build (`322MB` initial / cached rebuild) and live container smoke tests
+- **Automated Verification**: `42 passed, 0 failed` (`pytest backend/tests -v`), clean `tsc -b && vite build`, verified Docker build (`322MB` initial / cached rebuild) and live container smoke tests, plus green 5/5 GitHub Actions CI/CD pipeline

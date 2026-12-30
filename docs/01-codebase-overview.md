@@ -29,7 +29,8 @@ gemini-assessment-lab/
 │   └── tests/
 │       ├── test_tasks.py                  # 19 unit & guardrail tests (fake Gemini client)
 │       ├── test_api.py                    # 5 FastAPI integration tests (incl. multipart multimodal & metrics)
-│       └── test_cli.py                    # 4 CLI & repo-wide secret hygiene tests
+│       ├── test_cli.py                    # 4 CLI & repo-wide secret hygiene tests
+│       └── test_edge_cases.py             # 14 boundary, DB lifecycle, static SPA, timeout, & CLI tests
 ├── frontend/
 │   ├── index.html                         # Vite HTML entry point
 │   ├── package.json                       # Frontend scripts & dependencies

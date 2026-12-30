@@ -49,7 +49,10 @@ def main(argv: list[str] | None = None) -> int:
         mime = mimetypes.guess_type(path.name)[0] or ""
         if mime not in ALLOWED_IMAGE_MIMES:
             parser.error("image must be PNG, JPEG, WebP, or GIF")
-        if path.stat().st_size > MAX_IMAGE_BYTES:
+        file_size = path.stat().st_size
+        if file_size == 0:
+            parser.error("image file is empty")
+        if file_size > MAX_IMAGE_BYTES:
             parser.error(f"image exceeds the {MAX_IMAGE_BYTES}-byte limit")
         extra = {"image_bytes": path.read_bytes(), "mime_type": mime}
     run = RunRecorder(args.task, args.prompt.strip())
