@@ -53,7 +53,10 @@ def test_health_tasks_and_run_history(monkeypatch):
         result = client.post("/api/runs/sdk-setup", json={"prompt": "test"}).json()
         assert result["status"] == "succeeded"
         run_id = result["run_id"]
-        assert client.get(f"/api/runs/{run_id}").json()["result"] == {"text": "mocked"}
+        run_detail = client.get(f"/api/runs/{run_id}").json()
+        assert run_detail["result"] == {"text": "mocked"}
+        assert "result_json" not in run_detail
+        assert "usage_json" not in run_detail
         assert client.get(f"/api/runs/{run_id}/trace").status_code == 200
         assert client.get("/api/runs").json()[0]["id"] == run_id
 

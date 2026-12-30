@@ -114,8 +114,10 @@ def get_run(run_id: str) -> dict[str, Any]:
     if not row:
         raise HTTPException(404, "Run not found.")
     value = row_dict(row)
-    value["result"] = json.loads(value.pop("result_json")) if value.get("result_json") else None
-    value["usage"] = json.loads(value.pop("usage_json")) if value.get("usage_json") else None
+    raw_result = value.pop("result_json", None)
+    raw_usage = value.pop("usage_json", None)
+    value["result"] = json.loads(raw_result) if raw_result else None
+    value["usage"] = json.loads(raw_usage) if raw_usage else None
     return value
 
 
