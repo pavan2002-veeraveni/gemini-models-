@@ -12,3 +12,6 @@ frontend/dist/
 frontend/tsconfig.tsbuildinfo
 frontend/.env
 .env
+.vercel/
+
+.vercel

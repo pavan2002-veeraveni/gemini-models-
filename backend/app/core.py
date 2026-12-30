@@ -17,7 +17,8 @@ from typing import Any, Iterator
 from pydantic import BaseModel, Field, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = Path(os.getenv("ASSESSMENT_DB_PATH", ROOT / "assessment.db"))
+_DEFAULT_DB_PATH = Path("/tmp/assessment.db") if os.getenv("VERCEL") else ROOT / "assessment.db"
+DB_PATH = Path(os.getenv("ASSESSMENT_DB_PATH", str(_DEFAULT_DB_PATH)))
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 MAX_HOPS = int(os.getenv("GEMINI_MAX_HOPS", "5"))
 MAX_INPUT_CHARS = int(os.getenv("GEMINI_MAX_INPUT_CHARS", "12000"))

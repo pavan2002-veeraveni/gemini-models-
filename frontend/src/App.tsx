@@ -5,7 +5,11 @@ type Task = { id: string; title: string; description: string };
 type Run = { id: string; task_type: string; status: string; created_at: string; duration_ms?: number; error_code?: string };
 type Result = { run_id: string; task: string; status: string; result: any; error?: { code: string; message: string } | null; trace_summary?: { events: number } };
 type Metrics = { total_runs: number; success_rate_pct: number; latency_ms: { avg: number | null; min: number | null; max: number | null }; tokens: { total_token_count: number; model_calls: number } };
-const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL ?? (
+  typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? 'http://localhost:8000'
+    : ''
+);
 const taskIcons: Record<string, any> = { 'sdk-setup': Code2, 'function-calls': Wrench, 'response-schema': FileJson2, multimodal: ImageIcon, safety: ShieldCheck };
 const names: Record<string, string> = { 'sdk-setup': 'SDK setup', 'function-calls': 'Function calls', 'response-schema': 'Response schema', multimodal: 'Multimodal', safety: 'Safety settings' };
 
