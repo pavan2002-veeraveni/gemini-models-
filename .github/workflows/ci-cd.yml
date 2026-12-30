@@ -51,12 +51,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONPATH: backend
-      ASSESSMENT_DB_PATH: ${{ runner.temp }}/ci-assessment.db
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python ${{ env.PYTHON_VERSION }}
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -72,6 +71,8 @@ jobs:
         run: python -m compileall -q backend/app backend/tests
 
       - name: Run automated pytest suite (deterministic fake-client tests)
+        env:
+          ASSESSMENT_DB_PATH: ${{ runner.temp }}/ci-assessment.db
         run: pytest backend/tests -v
 
   frontend-build:
@@ -84,7 +85,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js ${{ env.NODE_VERSION }}
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
