@@ -6,6 +6,7 @@ Complete technical documentation for **Topic 15 — Implement Gemini Models in C
 
 | Document | Scope |
 |---|---|
+| [PROJECT_DOCUMENTATION.md](./PROJECT_DOCUMENTATION.md) | **Single complete assessor-grade project document** (overview, requirements map, design, architecture, API, function calling, guardrails, testing, results, ~300-word reflection, submission checklist) |
 | [01-codebase-overview.md](./01-codebase-overview.md) | Repository layout, module responsibilities, dependencies, environment variables, and REST API catalog |
 | [02-system-design.md](./02-system-design.md) | Architecture diagrams, execution sequences, database schema, guardrail design, container & CI/CD topology |
 | [03-implementation-details.md](./03-implementation-details.md) | Deep walkthrough of the 5 Gemini tasks, shared execution engine, CLI, frontend, and QA defects resolved |
