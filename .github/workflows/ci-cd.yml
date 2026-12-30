@@ -16,7 +16,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  IMAGE_NAME: ${{ github.repository_owner }}/gemini-assessment-lab
   PYTHON_VERSION: "3.12"
   NODE_VERSION: "22"
 
