@@ -10,7 +10,8 @@ Complete technical documentation for **Topic 15 — Implement Gemini Models in C
 | [02-system-design.md](./02-system-design.md) | Architecture diagrams, execution sequences, database schema, guardrail design, container & CI/CD topology |
 | [03-implementation-details.md](./03-implementation-details.md) | Deep walkthrough of the 5 Gemini tasks, shared execution engine, CLI, frontend, and QA defects resolved |
 | [04-execution-and-deployment.md](./04-execution-and-deployment.md) | Local dev setup, CLI commands, Docker build/run, GitHub Actions CI/CD pipeline, and troubleshooting |
-| [05-test-plan-and-results.md](./05-test-plan-and-results.md) | Test strategy, full 28-test matrix, recorded execution results, Docker smoke checks, secret scan, and Topic 15 rubric scorecard |
+| [05-test-plan-and-results.md](./05-test-plan-and-results.md) | Test strategy, full 42-test matrix, recorded execution results, Docker smoke checks, secret scan, and Topic 15 rubric scorecard |
+| [06-guardrail-evidence.md](./06-guardrail-evidence.md) | Verbatim trace evidence for all 6 required guardrails, safety block handling, and secret scan |
 | [gemini-assessment-context-and-master-prompt.md](./gemini-assessment-context-and-master-prompt.md) | Original assessment specification and architectural context |
 
 ## Quick Facts
